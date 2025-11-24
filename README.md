@@ -1,154 +1,126 @@
-# 📚 Bachelorarbeit / Paper mit Markdown & LaTeX
+# md2thesis
+
+## 🇩🇪 Deutsch
 
 **Lizenz:** CC BY-SA 4.0  
-**Workflow:** Markdown → Pandoc → PDF mit LaTeX
+**Workflow:** Markdown → Pandoc → PDF via LaTeX
 
-Modernes, Markdown-basiertes Template für wissenschaftliche Arbeiten. Unterstützt PDF-Generierung, Bibliographie via BibTeX (z. B. aus Zotero) und automatisches Inhaltsverzeichnis.
+md2thesis ist ein modernes, modulares Template, um akademische Arbeiten oder Bachelorarbeiten aus Markdown-Dateien zu erstellen. Es unterstützt:
 
----
+- Automatische PDF-Erstellung via Pandoc und LaTeX
+- Literaturverwaltung über Zotero und BibTeX
+- Inhaltsverzeichnis, Abbildungsverzeichnis, Tabellenverzeichnis
+- Modulare Kapitelstruktur für einfaches Bearbeiten
 
-## 🚀 Schnellstart
+### 🚀 Schnellstart
 
-### 📋 Voraussetzungen
-
-#### 1. Pandoc
-
-Pandoc konvertiert Markdown in PDF via LaTeX.
-
-- Installation (Ubuntu/Debian):
-
+1. Repository klonen:
 ```bash
-sudo apt install pandoc
+git clone https://github.com/USERNAME/md2thesis.git
+cd md2thesis
+chmod +x scripts/compile.sh
+./scripts/compile.sh   # Generiert Bachelorarbeit.pdf
 ```
+2. Die generierte PDF erscheint als `Bachelorarbeit.pdf` im Projektverzeichnis.
 
-- Alternative Installationsanleitungen für andere Linux-Distributionen, macOS oder Windows: [Pandoc Install](https://pandoc.org/installing.html)
-
-#### 2. LaTeX-Distribution
-
-- Minimal (für PDF-Export):
-
-```bash
-sudo apt install texlive-latex-base texlive-fonts-recommended
-```
-
-- Vollversion (empfohlen, inkl. Fonts, Listings, Bibliographie):
-
-```bash
-sudo apt install texlive-full
-```
-
-- Alternative Installationsanleitungen: [TeX Live](https://www.tug.org/texlive/acquire-netinstall.html)
-
-#### 3. Git
-
-```bash
-sudo apt install git
-```
-
-#### 4. Zotero (für Literaturverwaltung)
-
-- Download: [https://www.zotero.org/download/](https://www.zotero.org/download/)
-- Zotero kann BibTeX-Dateien exportieren (`Literatur.bib`) → direkt in `metadata.yaml` referenzieren.
-- Automatisches Update der BibTeX-Datei:
-  1. Öffne Zotero → Preferences → Export
-  2. Format: BibTeX, Datei automatisch überschreiben, z. B. `Literatur.bib` im Projektordner
-
----
-
-### 💻 Installation
-
-```bash
-git clone https://github.com/DEIN_USERNAME/bachelorarbeit-template.git
-cd bachelorarbeit-template
-chmod +x compile.sh
-./compile.sh   # Generiert Bachelorarbeit.pdf
-```
-
-Die generierte PDF erscheint als `Bachelorarbeit.pdf` im Projektverzeichnis.
-
----
-
-## 📂 Projektstruktur
+### 📂 Projektstruktur
 
 ```
-.
-├── 00_Deckblatt.md
-├── 01_Einleitung.md
-├── 02_Grundlagen.md
-├── 03_Spezifikation.md
-├── 04_Implementierung.md
-├── 05_Benutzerleitfaden.md
-├── 06_Evaluation.md
-├── 07_Quelle.md
-├── 08_Fazit.md
-├── Anhang/                  # Bilder, Diagramme etc.
-│   ├── diagramme/
-│   └── bilder/
-├── Literatur.bib            # BibTeX-Literaturdatenbank (aus Zotero)
-├── metadata.yaml            # Globale Einstellungen (Titel, Autor, Layout)
-└── compile.sh               # Bash-Skript zur PDF-Erstellung
+md2thesis/
+├── chapters/            # Markdown-Kapitel
+├── assets/              # Bilder, Diagramme, Code
+├── scripts/             # Compile-Skripte
+├── metadata.yaml        # PDF/LaTeX-Einstellungen
+├── Literatur.bib        # BibTeX-Literatur (Zotero)
+├── ieee.csl             # Citation Style
+└── README.md
 ```
 
----
-
-## 🔧 Konfiguration
+### 🔧 Konfiguration
 
 Alle globalen Einstellungen befinden sich in `metadata.yaml`:
-
-### Kapitel hinzufügen
-
-1. Neue Markdown-Datei erstellen, z. B. `09_Anhang.md`
-2. In `compile.sh` die Datei in `INPUT_FILES` ergänzen:
-
-```bash
-INPUT_FILES=(
-  ...
-  "09_Anhang.md"
-)
+```yaml
+title: "Titel der Arbeit"
+subtitle: "Untertitel"
+author: |
+  Dein Name  
+  Studiengang, Matrikelnummer
+date: "\\today"
+lang: de
+... (weitere Einstellungen siehe Vorlage)
 ```
 
----
-
-## 🌟 Features
-
+### 🌟 Features
 - Plattformunabhängig: Windows, macOS, Linux
-- Versionierbarer Markdown-Workflow (Git)
-- Automatische PDF-Erstellung via Bash & Pandoc
-- Modular: Kapitel einzeln bearbeiten
-- Dynamische Referenzen & Zitate (BibTeX + CSL)
-- Inhalts-, Abbildungs- und Tabellenverzeichnis automatisch
+- Versionskontrolle mit Git
+- Automatisches Inhalts-, Abbildungs- und Tabellenverzeichnis
+- Dynamische Referenzen und Zitate
+
+### 📖 Zitationen mit Zotero
+- BibTeX-Datei (`Literatur.bib`) aus Zotero exportieren
+- CSL-Format (`ieee.csl`, `apa.csl`) in `metadata.yaml` eintragen
+- Pandoc wandelt Zitate automatisch in PDF um
 
 ---
 
-## 📖 Nutzung von Zitationen
+## 🇬🇧 English
 
-Mit BibTeX aus Zotero:
+**License:** CC BY-SA 4.0  
+**Workflow:** Markdown → Pandoc → PDF via LaTeX
 
-```markdown
-Siehe @mustermann2020 für Details.
+md2thesis is a modern, modular template to create academic papers or Bachelor theses from Markdown files. It supports:
+
+- Automatic PDF generation via Pandoc and LaTeX
+- Bibliography management via Zotero and BibTeX
+- Table of contents, figure and table lists
+- Modular chapter structure for easy editing
+
+### 🚀 Quick Start
+
+1. Clone the repository:
+```bash
+git clone https://github.com/USERNAME/md2thesis.git
+cd md2thesis
+chmod +x scripts/compile.sh
+./scripts/compile.sh   # Generates Bachelorarbeit.pdf
+```
+2. The generated PDF will appear as `Bachelorarbeit.pdf` in the project directory.
+
+### 📂 Project Structure
+
+```
+md2thesis/
+├── chapters/            # Markdown chapters
+├── assets/              # Images, diagrams, code snippets
+├── scripts/             # Compile scripts
+├── metadata.yaml        # PDF/LaTeX settings
+├── Literatur.bib        # BibTeX bibliography (Zotero)
+├── ieee.csl             # Citation style
+└── README.md
 ```
 
-- BibTeX-Datei (`Literatur.bib`) im Projektordner
-- CSL-Format (`ieee.csl`, `apa.csl` etc.) in `metadata.yaml` eintragen
-- Pandoc wandelt Zitate automatisch in das PDF um
+### 🔧 Configuration
 
-> Hinweis: Wenn du Zotero nutzt, exportiere deine Literatur als BibTeX-Datei regelmäßig, damit die PDF immer aktuell bleibt.
+All global settings are in `metadata.yaml`:
+```yaml
+title: "Thesis Title"
+subtitle: "Subtitle"
+author: |
+  Your Name
+  Degree Program, Student ID
+date: "\\today"
+lang: en
+... (more settings see template)
+```
 
----
+### 🌟 Features
+- Cross-platform: Windows, macOS, Linux
+- Version-controlled with Git
+- Automatic TOC, list of figures, and list of tables
+- Dynamic references and citations
 
-## ⚡ Tipps
+### 📖 Citations with Zotero
+- Export BibTeX file (`Literatur.bib`) from Zotero
+- Set CSL format (`ieee.csl`, `apa.csl`) in `metadata.yaml`
+- Pandoc automatically renders citations in PDF
 
-- Für mathematische Formeln: `mathspec: true` → Unicode-Mathematik & LaTeX kompatibel
-- Code-Highlighting: `highlight-style: "pygments"`
-- PDF-Layout anpassen: `linestretch` (Zeilenabstand), `mainfont` (Schriftart), `fontsize`
-
----
-
-## 📎 Nützliche Links
-
-- [Pandoc Installation](https://pandoc.org/installing.html)
-- [TeX Live Installation](https://www.tug.org/texlive/acquire-netinstall.html)
-- [Zotero Download](https://www.zotero.org/download/)
-- [CSL Citation Styles](https://www.zotero.org/styles)
-
----
