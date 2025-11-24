@@ -1,0 +1,51 @@
+title: "Titel"
+subtitle: "Untertitel"
+author: |
+  Dein Name  
+  Dein Studiengang, Matrikelnr
+date: "\\today"
+lang: de
+
+documentclass: scrreprt # oder book, article, scrbook, scrartcl etc.
+fontsize: 12pt
+# papersize: a4paper
+toc: true # Inhaltsverzeichnis
+toc-depth: 2 # Tiefe des Inhaltsverzeichnisses
+number-sections: true # Kapitel nummerieren
+listings: true # Quellcode mit Listings-Umgebung (für Code-Highlighting)
+mainfont: "Times New Roman" # Hauptschrift (optional)
+sansfont: "Arial" # Serifenlose Schrift (optional)
+monofont: "Courier New" # Schreibmaschinenschrift (für Code)
+colorlinks: true
+linkcolor: blue
+linestretch: 1.5
+#titlepage: true
+#titlepage-color: "white"
+#titlepage-text-color: "black"
+#titlepage-rule-color: "gray"
+#titlepage-rule-height: 1
+
+# Literatur
+bibliography: Literatur.bib
+csl: ieee.csl # Zitationsstil (z. B. apa.csl, ieee.csl)
+
+# Abbildungsverzeichnis
+lof: true # List of Figures
+lot: true # List of Tables
+
+# Klickbare Zitate aktivieren
+link-citations: true
+
+# weitere
+# subtitle: "Untertitel"
+# geometry: "a4paper, left=3cm, right=2.5cm"
+# mainfont: "Times New Roman"                # Schriftart
+# linestretch: 1.25                          # Zeilenabstand
+# toc-title: "Inhalt"                        # Titel des ToC
+
+# Mathematic und code
+
+mathspec: true
+mathml: true
+highlight-style: "pygments" # Code-Highlighting
+code-block-font-size: "small"
